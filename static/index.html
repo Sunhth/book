@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text Emotion Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:#0b1220;color:#e6eaf2}
+    .container{max-width:850px;margin:0 auto;padding:32px}
+    h1{font-size:28px;margin:0 0 8px}
+    p.sub{margin:0 0 24px;color:#9aa4b2}
+    .card{background:#111a2b;border:1px solid #1b2a46;border-radius:12px;padding:20px}
+    textarea{width:100%;min-height:140px;border:1px solid #243651;border-radius:10px;background:#0d1526;color:#e6eaf2;padding:12px;font-size:16px;resize:vertical;outline:none}
+    textarea:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,0.2)}
+    .row{display:flex;gap:16px;align-items:center;margin-top:16px}
+    button{background:#3b82f6;color:white;border:none;border-radius:10px;padding:12px 18px;font-size:15px;cursor:pointer}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    .result{margin-top:20px;padding:16px;border:1px dashed #243651;border-radius:10px}
+    .pred{font-size:18px;font-weight:600}
+    .probs{margin-top:10px}
+    .prob{display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;background:#0d1526;border:1px solid #1b2a46;margin-bottom:8px}
+    .small{font-size:13px;color:#9aa4b2}
+    footer{margin-top:24px;color:#75819a;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Text Emotion Detector</h1>
+    <p class="sub">Enter text to classify its emotion using the provided model.</p>
+    <div class="card">
+      <textarea id="text" placeholder="Type or paste text..."></textarea>
+      <div class="row">
+        <button id="analyze">Analyze Emotion</button>
+        <span id="status" class="small"></span>
+      </div>
+      <div id="result" class="result" style="display:none"></div>
+    </div>
+    
+    <footer>Local inference runs in the server using your saved model.</footer>
+  </div>
+  <script src="/script.js"></script>
+  </body>
+</html>
