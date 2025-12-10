@@ -32,12 +32,14 @@ const schema = defineSchema(
       role: v.optional(roleValidator), // role of the user. do not remove
     }).index("email", ["email"]), // index for the email. do not remove or modify
 
-    // add other tables here
-
-    // tableName: defineTable({
-    //   ...
-    //   // table fields
-    // }).index("by_field", ["field"])
+    mood_entries: defineTable({
+      userId: v.id("users"),
+      mood: v.string(), // e.g., "happy", "sad", "anxious", "calm"
+      intensity: v.number(), // 1-10
+      note: v.optional(v.string()),
+      tags: v.optional(v.array(v.string())),
+    })
+      .index("by_user", ["userId"]),
   },
   {
     schemaValidation: false,
